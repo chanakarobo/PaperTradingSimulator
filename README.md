@@ -37,12 +37,6 @@ git clone https://github.com/chanakarobo/PaperTradingSimulator.git
 
 The APK is created at `dist/paper_simulator-release.apk`.
 
-### Configuration
-
-| Setting | Location |
-|---|---|
-| Library versions | `gradle/libs.versions.toml` |
-
 ### Tech stack
 
 Kotlin, Jetpack Compose, MVVM, Navigation Compose, Retrofit, OkHttp WebSocket,
