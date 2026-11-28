@@ -9,13 +9,20 @@ import com.example.papertradingsimulator.data.repository.UserRepository
 import kotlinx.coroutines.launch
 
 data class RegisterUiState(
-    val firstName: String = "",
-    val lastName: String = "",
+    val username: String = "",
+    val password: String = "",
     val isSaving: Boolean = false,
     val isRegistered: Boolean = false
 ) {
     val canSubmit: Boolean
-        get() = firstName.isNotBlank() && lastName.isNotBlank() && !isSaving
+        get() = username.length >= MIN_USERNAME_LENGTH &&
+            password.isNotEmpty() &&
+            !isSaving
+
+    companion object {
+        const val MIN_USERNAME_LENGTH = 3
+        const val MAX_USERNAME_LENGTH = 30
+    }
 }
 
 class RegisterViewModel(private val userRepository: UserRepository) : ViewModel() {
@@ -23,12 +30,16 @@ class RegisterViewModel(private val userRepository: UserRepository) : ViewModel(
     var uiState by mutableStateOf(RegisterUiState())
         private set
 
-    fun onFirstNameChange(value: String) {
-        uiState = uiState.copy(firstName = value.take(MAX_NAME_LENGTH))
+    fun onUsernameChange(value: String) {
+        // No spaces in usernames.
+        uiState = uiState.copy(
+            username = value.filterNot { it.isWhitespace() }
+                .take(RegisterUiState.MAX_USERNAME_LENGTH)
+        )
     }
 
-    fun onLastNameChange(value: String) {
-        uiState = uiState.copy(lastName = value.take(MAX_NAME_LENGTH))
+    fun onPasswordChange(value: String) {
+        uiState = uiState.copy(password = value)
     }
 
     fun register() {
@@ -36,12 +47,8 @@ class RegisterViewModel(private val userRepository: UserRepository) : ViewModel(
         // Set before launching so a double tap cannot create two users.
         uiState = uiState.copy(isSaving = true)
         viewModelScope.launch {
-            userRepository.createUser(uiState.firstName, uiState.lastName)
+            userRepository.register(uiState.username, uiState.password)
             uiState = uiState.copy(isRegistered = true)
         }
-    }
-
-    private companion object {
-        const val MAX_NAME_LENGTH = 50
     }
 }

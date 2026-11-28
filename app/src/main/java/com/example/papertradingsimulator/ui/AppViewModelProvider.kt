@@ -7,6 +7,7 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.example.papertradingsimulator.PaperTradingApp
 import com.example.papertradingsimulator.ui.history.HistoryViewModel
 import com.example.papertradingsimulator.ui.home.HomeViewModel
+import com.example.papertradingsimulator.ui.login.LoginViewModel
 import com.example.papertradingsimulator.ui.register.RegisterViewModel
 import com.example.papertradingsimulator.ui.splash.SplashViewModel
 
@@ -14,6 +15,7 @@ object AppViewModelProvider {
     val Factory = viewModelFactory {
         initializer { SplashViewModel(container().userRepository) }
         initializer { RegisterViewModel(container().userRepository) }
+        initializer { LoginViewModel(container().userRepository) }
         initializer {
             HomeViewModel(
                 container().userRepository,

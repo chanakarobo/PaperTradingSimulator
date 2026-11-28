@@ -14,7 +14,7 @@ import com.example.papertradingsimulator.data.local.entity.UserEntity
 
 @Database(
     entities = [UserEntity::class, TransactionEntity::class, PortfolioEntity::class],
-    version = 2,
+    version = 1,
     exportSchema = false
 )
 @TypeConverters(Converters::class)

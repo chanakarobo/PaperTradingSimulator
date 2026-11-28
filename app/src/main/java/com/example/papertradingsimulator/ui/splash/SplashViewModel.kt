@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlin.time.Duration.Companion.milliseconds
 
-enum class SplashDestination { REGISTER, HOME }
+enum class SplashDestination { REGISTER, LOGIN }
 
 class SplashViewModel(private val userRepository: UserRepository) : ViewModel() {
 
@@ -20,10 +20,10 @@ class SplashViewModel(private val userRepository: UserRepository) : ViewModel() 
 
     init {
         viewModelScope.launch {
-            val user = async { userRepository.getUser() }
+            val registered = async { userRepository.isRegistered() }
             delay(SPLASH_DURATION_MS.milliseconds)
             _destination.value =
-                if (user.await() == null) SplashDestination.REGISTER else SplashDestination.HOME
+                if (registered.await()) SplashDestination.LOGIN else SplashDestination.REGISTER
         }
     }
 

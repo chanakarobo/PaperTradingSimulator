@@ -7,6 +7,8 @@ import androidx.room.PrimaryKey
 data class UserEntity(
     // random ID generated when the user registers.
     @PrimaryKey val id: String,
-    val firstName: String,
-    val lastName: String
+    val username: String,
+    // The password itself is never stored, only its salted hash.
+    val passwordHash: String,
+    val passwordSalt: String
 )

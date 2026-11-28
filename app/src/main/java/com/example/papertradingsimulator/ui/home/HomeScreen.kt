@@ -74,7 +74,7 @@ fun HomeScreen(
             TopAppBar(
                 title = {
                     uiState.user?.let {
-                        Text(stringResource(R.string.greeting, it.firstName, it.lastName))
+                        Text(stringResource(R.string.greeting, it.username))
                     }
                 },
                 actions = {
