@@ -88,7 +88,7 @@ You log in again each time the app starts fresh.
 4. Tap **Sell**.
 
 Orders run at the live price at the moment you confirm. An order is rejected if the amount is
-invalid, larger than your balance or too small. USD allows 2 decimal places and BTC allows 8.
+invalid, larger than your balance or too small.
 
 ### Transaction history
 
