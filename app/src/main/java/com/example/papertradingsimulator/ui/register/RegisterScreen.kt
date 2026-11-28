@@ -26,7 +26,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.papertradingsimulator.R
 import com.example.papertradingsimulator.ui.AppViewModelProvider
-import com.example.papertradingsimulator.ui.common.PasswordField
+import com.example.papertradingsimulator.ui.common.ui_componant.PasswordField
 import com.example.papertradingsimulator.ui.theme.PaperTradingSimulatorTheme
 
 @Composable

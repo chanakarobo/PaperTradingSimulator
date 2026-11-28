@@ -1,4 +1,4 @@
-package com.example.papertradingsimulator.ui.common
+package com.example.papertradingsimulator.ui.common.util
 
 import com.example.papertradingsimulator.domain.TradingEngine
 import java.math.BigDecimal

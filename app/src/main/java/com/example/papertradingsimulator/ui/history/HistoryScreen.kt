@@ -24,9 +24,9 @@ import com.example.papertradingsimulator.R
 import com.example.papertradingsimulator.data.local.entity.TradeType
 import com.example.papertradingsimulator.data.local.entity.TransactionEntity
 import com.example.papertradingsimulator.ui.AppViewModelProvider
-import com.example.papertradingsimulator.ui.common.formatBtc
-import com.example.papertradingsimulator.ui.common.formatDateTime
-import com.example.papertradingsimulator.ui.common.formatUsd
+import com.example.papertradingsimulator.ui.common.util.formatBtc
+import com.example.papertradingsimulator.ui.common.util.formatDateTime
+import com.example.papertradingsimulator.ui.common.util.formatUsd
 import com.example.papertradingsimulator.ui.theme.BuyGreen
 import com.example.papertradingsimulator.ui.theme.SellRed
 
